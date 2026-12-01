@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Theme: "Test Sheet". Drafting film, ink, one ultraviolet accent. Spec in DESIGN.md. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-jbmono);
+  --font-heading: var(--font-archivo);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-surface: var(--card);
+  --color-brand: var(--brand);
+  --color-magenta: var(--magenta);
+  --color-cyan: var(--cyan);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-uv: var(--uv);
+  --color-uv-soft: var(--uv-soft);
+  --color-uv-ink: var(--uv-ink);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Test Sheet palette (see DESIGN.md §2) */
+  --paper: #eceef1;
+  --sheet: #f7f8fa;
+  --ink: #15121d;
+  --ink-2: #4b4858;
+  --ink-3: #7d7a8a;
+  --rule: rgb(21 18 29 / 0.16);
+  --rule-2: rgb(21 18 29 / 0.07);
+  --uv: #5b21f0;
+  --uv-ink: #ffffff;
+  --uv-soft: rgb(91 33 240 / 0.1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* shadcn / Unlumen tokens, mapped onto the sheet */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--sheet);
+  --card-foreground: var(--ink);
+  --popover: var(--sheet);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #e1e3e8;
+  --secondary-foreground: var(--ink);
+  --muted: #e1e3e8;
+  --muted-foreground: var(--ink-2);
+  --accent: #e1e3e8;
+  --accent-foreground: var(--ink);
+  --destructive: #c4162a;
+  --border: var(--rule);
+  --input: rgb(21 18 29 / 0.3);
+  --ring: var(--uv);
+  --radius: 0rem;
+  --brand: var(--uv);
+  --magenta: var(--uv);
+  --cyan: var(--uv);
+  color-scheme: light;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  ::selection { background: var(--uv); color: var(--uv-ink); }
+  :focus-visible { outline: 2px solid var(--uv); outline-offset: 3px; }
+}
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 12px 16px; border-radius: 12px; background: var(--foreground); color: var(--background); }
+.skip:focus { left: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- Test Sheet pieces (DESIGN.md §4, §7) ---------- */
+.font-display { font-family: var(--font-archivo), sans-serif; font-stretch: 125%; font-variation-settings: "wdth" 125; }
+.font-numeral { font-family: var(--font-archivo), sans-serif; font-stretch: 108%; font-variation-settings: "wdth" 108; font-variant-numeric: tabular-nums; }
+.press { transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* drafting-film grid behind the drawing */
+.circuit-grid {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, var(--rule-2) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--rule-2) 0 1px, transparent 1px 24px);
+}
+
+/* phones: the drawing shrinks, so keep only the big label and thicken the tube */
+@media (max-width: 640px) {
+  .circuit-svg .lbl { display: none; }
+  .circuit-svg .big { font-size: 96px; }
+  .circuit-svg .sub { display: none; }
+}
+
+/* scrubber */
+.scrub { appearance: none; height: 44px; background: transparent; cursor: pointer; }
+.scrub::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.scrub::-moz-range-track { height: 2px; background: var(--ink); }
+.scrub::-webkit-slider-thumb { appearance: none; width: 18px; height: 28px; margin-top: -13px; background: var(--uv); border: 0; }
+.scrub::-moz-range-thumb { width: 18px; height: 28px; background: var(--uv); border: 0; border-radius: 0; }
+.scrub:focus-visible { outline: 2px solid var(--uv); outline-offset: 2px; }
+
+/* hero lines rise out of a mask once */
+.rise { display: block; overflow: clip; padding-bottom: 0.04em; }
+.rise > span { display: block; animation: rc-rise 900ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+@keyframes rc-rise { from { transform: translateY(105%); } }
+
+/* "Break." cracks in two while the robot is in pieces */
+.crack { position: relative; display: inline-block; cursor: default; }
+.crack > span { display: block; transition: transform 260ms var(--ease-out); }
+.crack > span:nth-child(1) { clip-path: polygon(0 0, 100% 0, 100% 36%, 71% 50%, 48% 41%, 22% 58%, 0 49%); }
+.crack[data-broken] > span:nth-child(1) { transform: translate(0.035em, -0.012em) rotate(-0.6deg); }
+.crack > span:nth-child(2) { position: absolute; inset: 0; clip-path: polygon(0 49%, 22% 58%, 48% 41%, 71% 50%, 100% 36%, 100% 100%, 0 100%); }
+.crack[data-broken] > span:nth-child(2) { transform: translate(-0.015em, 0.012em); }
+
+/* motto band */
+.marquee { display: flex; width: max-content; animation: rc-marquee 38s linear infinite; }
+@keyframes rc-marquee { to { transform: translateX(-50%); } }
+
+/* section headings wipe up from the baseline once in view */
+.wipe { clip-path: inset(0 0 100% 0); transition: clip-path 900ms var(--ease-out); }
+.wipe[data-in] { clip-path: inset(0 0 0 0); }
+
+/* the clever detail: a glider rides the nav rule with page scroll */
+.nav-glider { display: none; }
+@supports (animation-timeline: scroll()) {
+  .nav-glider { display: block; position: absolute; inset-inline: 0; bottom: 1px; pointer-events: none; animation: nav-fly linear both; animation-timeline: scroll(root); }
+  @keyframes nav-fly { from { transform: translateX(0); } to { transform: translateX(calc(100% - 22px)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > span, .marquee { animation: none !important; }
+  .wipe { clip-path: none; transition: none; }
+  .nav-glider { display: none !important; }
+}
+
+/* buttons, links, tags (DESIGN.md §4) */
+.btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: 0 1.25rem; font-weight: 600; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.btn:active { transform: scale(.97); }
+.btn-line { background: transparent; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--uv); border-color: var(--uv); color: var(--uv-ink); }
+  .btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .dep:hover { transform: translateX(8px); box-shadow: inset 3px 0 0 var(--uv); }
+}
+.link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; text-decoration-color: var(--rule); transition: text-decoration-color 200ms ease, color 200ms ease; }
+.link:hover { color: var(--uv); text-decoration-color: var(--uv); }
+.tag { display: inline-block; font: 500 .8125rem/1 var(--font-jbmono), monospace; padding: .4rem .55rem; border: 1px solid currentColor; color: var(--ink-2); }
+.tag[data-live] { color: var(--uv); }
+.dep { transition: transform 220ms var(--ease-out), box-shadow 220ms ease; }
+.dep:focus-visible { outline-offset: -2px; }
+
+/* the motto is the robot's control panel */
+.verb-btn { display: inline-block; text-align: left; cursor: pointer; color: inherit; transition: color 200ms ease, transform 160ms var(--ease-out); }
+.verb-btn:active { transform: scale(.98); }
+.verb-btn.is-on { color: var(--uv); }
+@media (hover: hover) and (pointer: fine) { .verb-btn:not(.is-on):hover { color: var(--ink-2); } }
+.verb-btn:focus-visible { outline: 3px solid var(--uv); outline-offset: 4px; }
+
+/* robot life signs */
+.robot-bob { animation: rc-bob 2.6s var(--ease-in-out) infinite alternate; }
+@keyframes rc-bob { to { transform: translateY(-6px); } }
+.robot-ping { animation: rc-ping 1.4s ease-in-out infinite; }
+@keyframes rc-ping { 50% { opacity: .35; } }
+.robot-led { animation: rc-led 1.1s steps(2, jump-none) infinite; }
+@keyframes rc-led { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .robot-bob, .robot-ping, .robot-led { animation: none !important; } }
+
+/* RC-01, the site guide */
+.guide { --bot: 84px; }
+@media (max-width: 640px) { .guide { --bot: 60px; } }
+.guide-bot { cursor: pointer; transition: transform 160ms var(--ease-out); }
+.guide-bot:active { transform: scale(.94); }
+.guide-bot:focus-visible { outline: 2px solid var(--uv); outline-offset: 4px; }
+.guide-wave { animation: rc-wave 420ms ease-in-out infinite alternate; }
+@keyframes rc-wave { from { transform: rotate(-18deg); } to { transform: rotate(16deg); } }
+.guide-bubble { transform-origin: bottom right; animation: rc-pop 200ms var(--ease-out); }
+.guide-bubble.left-0 { transform-origin: bottom left; }
+@keyframes rc-pop { from { opacity: 0; transform: scale(.94) translateY(6px); } }
+.guide-bot.is-dragging { cursor: grabbing; animation: rc-dangle 600ms ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes rc-dangle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.guide-zzz > span, .guide-zzz { display: inline-block; animation: rc-zzz 2.4s ease-in-out infinite; }
+.guide-zzz > span:nth-child(1) { animation-delay: .4s; font-size: .8em; }
+.guide-zzz > span:nth-child(2) { animation-delay: .8s; font-size: .6em; }
+@keyframes rc-zzz { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+/* command menu as a sheet on the drawing board */
+.cmd-sheet { border: 1.5px solid var(--ink) !important; box-shadow: 6px 6px 0 var(--ink) !important; border-radius: 0 !important; background: var(--sheet) !important; }
+@media (prefers-reduced-motion: reduce) { .guide-wave, .guide-bubble, .guide-zzz, .guide-zzz > span, .guide-bot.is-dragging { animation: none !important; } }
+
+/* intro reel "in production": a film-leader countdown */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.leader::before, .leader::after { content: ""; position: absolute; background: var(--ink); opacity: .25; }
+.leader::before { left: 0; right: 0; top: 50%; height: 1px; }
+.leader::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+.leader-sweep { background: conic-gradient(var(--uv-soft) var(--sweep), transparent 0); animation: rc-sweep 1s linear infinite; }
+@keyframes rc-sweep { to { --sweep: 360deg; } }
+.leader-n::after { content: "3"; animation: rc-count 3s steps(1, end) infinite; }
+@keyframes rc-count { 0% { content: "3"; } 33.34% { content: "2"; } 66.67% { content: "1"; } }
+@media (prefers-reduced-motion: reduce) { .leader-sweep, .leader-n::after { animation: none !important; } }
+
+/* crew ID cards */
+.crew-card { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .crew-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--uv); } }
+.crew-card:active { transform: scale(.98); }
+.crew-card:focus-visible { outline: 3px solid var(--uv); outline-offset: 3px; }
+
+/* the club mark blinks every few seconds */
+.logo-eyes { transform-box: fill-box; transform-origin: center; animation: rc-blink 5.5s infinite; }
+@keyframes rc-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .logo-eyes { animation: none; } }
+
+/* violet primary (member applications) */
+.btn.btn-uv { background: var(--uv); border-color: var(--uv); color: var(--uv-ink); height: auto; min-height: 48px; border-radius: 0; font-size: 1rem; padding: 0 1.25rem; }
+@media (hover: hover) and (pointer: fine) { .btn.btn-uv:hover { background: var(--ink); border-color: var(--ink); } }
+
+/* announcement ticker */
+.ticker-track { animation: rc-marquee 40s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.t-caret-mini { display: inline-block; width: .5em; height: 1em; margin-left: 2px; vertical-align: text-bottom; background: #a78bfa; animation: t-blink-mini 1s steps(1) infinite; }
+@keyframes t-blink-mini { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track, .t-caret-mini { animation: none !important; } }
+
+/* generated intro reels: faint scanlines over the portrait panel */
+.reel-scan { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .12) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+
+/* ---------- Club Pass: black titanium under smoked glass. Silver for members, gold foil for crew. */
+.pass-stage { background: radial-gradient(90% 70% at 50% 0%, #1d1b24 0%, #0c0c0f 60%, #060608 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+.pass-spot { position: absolute; inset: -20% 15% auto; height: 70%; background: radial-gradient(closest-side, rgb(91 33 240 / .35), transparent); filter: blur(30px); z-index: -1; }
+.pass-card { --f1: #34343c; --f2: #17171c; --f3: #0d0d11; --f4: #22222a; --glow: rgb(91 33 240 / .45); }
+.pass-card[data-finish="midnight"] { --f1: #1f3f7a; --f2: #0d1b3d; --f3: #070f26; --f4: #16305f; --glow: rgb(59 130 246 / .5); }
+.pass-card[data-finish="ultraviolet"] { --f1: #5b21f0; --f2: #2a0f78; --f3: #12063a; --f4: #3c16a8; --glow: rgb(139 92 246 / .6); }
+.pass-card[data-finish="ember"] { --f1: #7a2a14; --f2: #3d130a; --f3: #1c0804; --f4: #5a1f10; --glow: rgb(249 115 22 / .5); }
+.pass-card[data-finish="forest"] { --f1: #1d5a44; --f2: #0d3023; --f3: #06150f; --f4: #154434; --glow: rgb(16 185 129 / .45); }
+.pass-card[data-finish="rose"] { --f1: #8a2e5c; --f2: #451331; --f3: #1f0715; --f4: #6a2048; --glow: rgb(236 72 153 / .45); }
+.pass-emblem { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 1px 0 rgb(255 255 255 / .2); }
+.pass-card {
+  color: #fff;
+  background: linear-gradient(140deg, var(--f1) 0%, var(--f2) 38%, var(--f3) 62%, var(--f4) 100%);
+  border: 1px solid rgb(255 255 255 / .16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(0 0 0 / .6), 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 0 1px rgb(0 0 0 / .6), 0 0 60px -20px var(--glow);
+}
+.pass-card-crew { border-color: rgb(233 205 140 / .45); box-shadow: inset 0 1px 0 rgb(255 236 190 / .3), inset 0 -1px 0 rgb(0 0 0 / .6), 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 0 1px rgb(0 0 0 / .6), 0 0 60px -22px rgb(214 176 92 / .45); }
+.pass-brushed { opacity: .55; background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .18) 0 1px, transparent 1px 7px); }
+.pass-glass { background: linear-gradient(160deg, rgb(255 255 255 / .09) 0%, rgb(255 255 255 / .02) 40%, transparent 41%, rgb(255 255 255 / .03) 100%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pass-band { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .09) 45%, rgb(255 255 255 / .18) 50%, rgb(255 255 255 / .09) 55%, transparent 65%); background-size: 240% 100%; mix-blend-mode: screen; }
+.pass-silver { background: linear-gradient(180deg, #ffffff 0%, #c9c9d1 45%, #8e8e98 55%, #e6e6ec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pass-gold { background: linear-gradient(180deg, #fff3cf 0%, #e3c27a 45%, #a9822f 58%, #f1d995 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pass-emboss { filter: drop-shadow(0 1px 0 rgb(0 0 0 / .8)) drop-shadow(0 -1px 0 rgb(255 255 255 / .12)); }
+.pass-mark { background: linear-gradient(145deg, #2a2a31, #111115); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 0 0 1px rgb(255 255 255 / .1); --paper: #e9e9ee; --ink: #0d0d10; }
+.pass-qr { background: linear-gradient(145deg, #f7f7f9, #dcdce2); box-shadow: inset 0 1px 0 #fff, 0 6px 18px -6px rgb(0 0 0 / .7); }
+.join-stage { background: radial-gradient(80% 60% at 50% 18%, #241d3d 0%, #0e0d13 55%, #070709 100%); }
+.join-stage::before { content: ""; position: absolute; inset: 0; opacity: .5; background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgb(255 255 255 / .018) 0 1px, transparent 1px 64px); pointer-events: none; }

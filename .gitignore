@@ -1,0 +1,57 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+brag-output*/work/
+
+# local newsletter sign-ups (dev only)
+.data/
+
+# generated media and issued passes (a pass image is a working credential)
+passes/
+brag-output*/
+renders/
+
+# local build checks
+.next-check/
+
+# kept local only, not published: licensed 3D models and the ad with a real name
+public/merch/models/
+marketing/merch-stories/out/01-your-name.png
